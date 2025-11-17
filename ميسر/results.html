@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نتائج التقييم - منصة تقييم احتياج الأسر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="results-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="star">★</span>
+                    <span>منصة تقييم احتياج الأسر</span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                    <a href="admin.html" class="nav-link">لوحة التحكم</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container results-container">
+        <!-- Score Display -->
+        <div class="results-card">
+            <div class="score-display">
+                <div class="circular-progress">
+                    <svg class="progress-ring" width="200" height="200">
+                        <circle class="progress-ring-circle-bg" cx="100" cy="100" r="80"></circle>
+                        <circle class="progress-ring-circle" cx="100" cy="100" r="80" id="progress-circle"></circle>
+                    </svg>
+                    <div class="score-value">
+                        <span class="score-number" id="score-value">0</span>
+                        <span class="score-label">من 100</span>
+                    </div>
+                </div>
+                <div class="score-info">
+                    <h1 class="results-title">نتائج التقييم</h1>
+                    <div class="category-badge" id="category-badge">
+                        <span id="category-text">احتياج منخفض</span>
+                    </div>
+                    <p class="case-id">رقم الحالة: <span id="case-id"></span></p>
+                    <p class="case-date">تاريخ التقييم: <span id="case-date"></span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Breakdown Chart -->
+        <div class="results-card">
+            <h2 class="card-title">تفصيل العوامل المؤثرة</h2>
+            <canvas id="breakdown-chart"></canvas>
+        </div>
+
+        <!-- Pie Chart -->
+        <div class="results-card">
+            <h2 class="card-title">توزيع المساهمات</h2>
+            <div class="pie-chart-container">
+                <canvas id="pie-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Detailed Breakdown -->
+        <div class="results-card">
+            <h2 class="card-title">شرح تفصيلي للعوامل</h2>
+            <div class="breakdown-grid" id="breakdown-grid"></div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="results-card">
+            <h2 class="card-title">التوصيات</h2>
+            <div class="recommendations-list" id="recommendations-list"></div>
+        </div>
+
+        <!-- Actions -->
+        <div class="results-actions">
+            <a href="assessment.html" class="btn btn-primary">تقييم جديد</a>
+            <a href="admin.html" class="btn btn-secondary">عرض جميع الحالات</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Load results from localStorage
+        const resultId = new URLSearchParams(window.location.search).get('id');
+        if (resultId) {
+            loadResults(resultId);
+        } else {
+            document.querySelector('.results-container').innerHTML = '<div class="error-message"><p>لم يتم العثور على النتائج</p><a href="index.html" class="btn btn-primary">العودة للصفحة الرئيسية</a></div>';
+        }
+    </script>
+</body>
+</html>
+

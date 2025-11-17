@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - منصة تقييم احتياج الأسر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="star">★</span>
+                    <span>منصة تقييم احتياج الأسر</span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                    <a href="assessment.html" class="nav-link">ابدأ التقييم</a>
+                    <a href="admin.html" class="nav-link active">لوحة التحكم</a>
+                    <a href="analytics.html" class="nav-link">التحليلات</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container admin-container">
+        <div class="admin-header">
+            <h1 class="page-title">لوحة التحكم</h1>
+            <div class="total-cases">إجمالي الحالات: <span id="total-cases">0</span></div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-card">
+            <h2 class="filters-title">المرشحات</h2>
+            <div class="filters-grid">
+                <div class="filter-item">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="high-need-filter">
+                        <span>عرض الحالات ذات الاحتياج الشديد فقط</span>
+                    </label>
+                </div>
+                <div class="filter-item">
+                    <label class="form-label">ترتيب حسب</label>
+                    <select id="sort-by" class="form-select">
+                        <option value="score">الدرجة</option>
+                        <option value="familySize">عدد الأفراد</option>
+                        <option value="income">الدخل</option>
+                        <option value="date">التاريخ</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label class="form-label">الاتجاه</label>
+                    <select id="sort-order" class="form-select">
+                        <option value="desc">تنازلي</option>
+                        <option value="asc">تصاعدي</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label class="form-label">بحث</label>
+                    <input type="text" id="search-input" placeholder="ابحث برقم الحالة..." class="form-input">
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card stat-high">
+                <div class="stat-value" id="stat-high">0</div>
+                <div class="stat-label">احتياج شديد</div>
+            </div>
+            <div class="stat-card stat-medium">
+                <div class="stat-value" id="stat-medium">0</div>
+                <div class="stat-label">احتياج متوسط</div>
+            </div>
+            <div class="stat-card stat-low">
+                <div class="stat-value" id="stat-low">0</div>
+                <div class="stat-label">احتياج منخفض</div>
+            </div>
+            <div class="stat-card stat-avg">
+                <div class="stat-value" id="stat-avg">0</div>
+                <div class="stat-label">متوسط الدرجات</div>
+            </div>
+        </div>
+
+        <!-- Cases Table -->
+        <div class="table-card">
+            <div class="table-wrapper">
+                <table class="cases-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الحالة</th>
+                            <th>الدرجة</th>
+                            <th>فئة الاحتياج</th>
+                            <th>عدد الأفراد</th>
+                            <th>الدخل الشهري</th>
+                            <th>التاريخ</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cases-tbody">
+                        <tr>
+                            <td colspan="7" class="empty-state">لا توجد حالات متطابقة مع المرشحات</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Detail Modal -->
+    <div class="modal" id="detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">تفاصيل الحالة</h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Load admin page
+        loadAdminPage();
+    </script>
+</body>
+</html>
+

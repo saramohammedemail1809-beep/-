@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج التقييم - منصة تقييم احتياج الأسر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="assessment-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="star">★</span>
+                    <span>منصة تقييم احتياج الأسر</span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                    <a href="admin.html" class="nav-link">لوحة التحكم</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container assessment-container">
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <span class="progress-text">القسم <span id="current-section">1</span> من 7</span>
+                <span class="progress-percent" id="progress-percent">14%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Section Tabs -->
+        <div class="section-tabs" id="section-tabs"></div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <form id="assessment-form">
+                <!-- Section 1: Family Data -->
+                <div class="form-section" id="section-1">
+                    <h2 class="section-title">بيانات الأسرة</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">عدد أفراد الأسرة *</label>
+                        <input type="number" name="familySize" min="1" value="1" required class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">عدد الأطفال</label>
+                        <input type="number" name="childrenCount" min="0" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">عدد كبار السن</label>
+                        <input type="number" name="elderlyCount" min="0" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">عدد ذوي الإعاقة</label>
+                        <input type="number" name="disabledCount" min="0" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">عدد المعيلين</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="breadwinners" value="one">
+                                <span>معيل واحد</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="breadwinners" value="two">
+                                <span>معيلان</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">المستوى التعليمي لأفراد الأسرة</label>
+                        <select name="educationLevel" class="form-select" required>
+                            <option value="">-- اختر المستوى التعليمي --</option>
+                            <option value="none">بدون تعليم</option>
+                            <option value="primary">ابتدائي</option>
+                            <option value="middle">متوسط</option>
+                            <option value="secondary">ثانوي</option>
+                            <option value="university">جامعي</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Section 2: Income and Work -->
+                <div class="form-section hidden" id="section-2">
+                    <h2 class="section-title">الدخل والعمل</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">الدخل الشهري الإجمالي (ريال)</label>
+                        <input type="number" name="monthlyIncome" min="0" step="0.01" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">مصدر الدخل</label>
+                        <select name="incomeSource" class="form-select" required>
+                            <option value="">-- اختر مصدر الدخل --</option>
+                            <option value="salary">راتب</option>
+                            <option value="government_support">دعم حكومي</option>
+                            <option value="temporary_work">عمل مؤقت</option>
+                            <option value="unspecified">غير محدد</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">هل الدخل ثابت أم متذبذب؟</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="incomeStability" value="stable">
+                                <span>ثابت</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="incomeStability" value="unstable">
+                                <span>متذبذب</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">عدد العاملين في الأسرة</label>
+                        <input type="number" name="workersCount" min="0" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">مدة البطالة بالأشهر</label>
+                        <input type="number" name="unemploymentMonths" min="0" value="" class="form-input" required>
+                    </div>
+                </div>
+
+                <!-- Section 3: Housing -->
+                <div class="form-section hidden" id="section-3">
+                    <h2 class="section-title">السكن</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">نوع السكن</label>
+                        <select name="housingType" class="form-select" required>
+                            <option value="">-- اختر نوع السكن --</option>
+                            <option value="owned">ملك</option>
+                            <option value="rented">إيجار</option>
+                            <option value="shared">مشترك</option>
+                            <option value="no_fixed_housing">بدون سكن ثابت</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">حالة السكن</label>
+                        <select name="housingCondition" class="form-select" required>
+                            <option value="">-- اختر حالة السكن --</option>
+                            <option value="good">جيد</option>
+                            <option value="average">متوسط</option>
+                            <option value="poor">متهالك</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">قيمة الإيجار (ريال)</label>
+                        <input type="number" name="rentValue" min="0" step="0.01" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">هل يوجد خطر إخلاء؟</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="evictionRisk" value="true">
+                                <span>نعم</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="evictionRisk" value="false">
+                                <span>لا</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Health Status -->
+                <div class="form-section hidden" id="section-4">
+                    <h2 class="section-title">الحالة الصحية</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">وجود أمراض مزمنة</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="hasChronicDiseases" value="true">
+                                <span>نعم</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="hasChronicDiseases" value="false">
+                                <span>لا</span>
+                            </label>
+                        </div>
+                        <textarea name="chronicDiseaseDetails" placeholder="اذكر نوع المرض وشدته" class="form-textarea hidden" id="disease-details"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">وجود إعاقات جسدية أو ذهنية</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="hasDisabilities" value="true">
+                                <span>نعم</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="hasDisabilities" value="false">
+                                <span>لا</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">تكلفة العلاج الشهرية (ريال)</label>
+                        <input type="number" name="monthlyTreatmentCost" min="0" step="0.01" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">الحاجة إلى علاج مستمر</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="needsContinuousTreatment" value="true">
+                                <span>نعم</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="needsContinuousTreatment" value="false">
+                                <span>لا</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Financial Obligations -->
+                <div class="form-section hidden" id="section-5">
+                    <h2 class="section-title">الالتزامات المالية</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">قيمة الديون الشهرية (ريال)</label>
+                        <input type="number" name="monthlyDebts" min="0" step="0.01" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">قيمة الفواتير المتأخرة (ريال)</label>
+                        <input type="number" name="overdueBills" min="0" step="0.01" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">قيمة الإيجار المتأخر (ريال)</label>
+                        <input type="number" name="overdueRent" min="0" step="0.01" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">التزامات مالية طارئة</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="emergencyFinancialObligations" value="true">
+                                <span>نعم</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="emergencyFinancialObligations" value="false">
+                                <span>لا</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 6: Access to Services -->
+                <div class="form-section hidden" id="section-6">
+                    <h2 class="section-title">الوصول للخدمات</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">المسافة إلى أقرب مستشفى (كم)</label>
+                        <input type="number" name="distanceToHospital" min="0" step="0.1" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">المسافة إلى أقرب مدرسة (كم)</label>
+                        <input type="number" name="distanceToSchool" min="0" step="0.1" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">المسافة إلى أقرب سوبرماركت (كم)</label>
+                        <input type="number" name="distanceToSupermarket" min="0" step="0.1" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">المسافة إلى أقرب وسيلة نقل (كم)</label>
+                        <input type="number" name="distanceToTransport" min="0" step="0.1" value="" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">هل تمتلك الأسرة سيارة؟</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="hasCar" value="true">
+                                <span>نعم</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="hasCar" value="false">
+                                <span>لا</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 7: Emergency Crises -->
+                <div class="form-section hidden" id="section-7">
+                    <h2 class="section-title">أزمات طارئة</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">فقدان العمل</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="jobLoss" value="true">
+                                <span>نعم</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="jobLoss" value="false">
+                                <span>لا</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">وفاة معيل</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="breadwinnerDeath" value="true">
+                                <span>نعم</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="breadwinnerDeath" value="false">
+                                <span>لا</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">كارثة صحية</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="healthCrisis" value="true">
+                                <span>نعم</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="healthCrisis" value="false">
+                                <span>لا</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">حادث أو صدمة كبيرة</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="majorAccident" value="true">
+                                <span>نعم</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="majorAccident" value="false">
+                                <span>لا</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="form-navigation">
+            <button type="button" class="btn btn-secondary" id="prev-btn" disabled>← السابق</button>
+            <button type="button" class="btn btn-primary" id="next-btn">التالي →</button>
+            <button type="button" class="btn btn-success hidden" id="submit-btn">احسب درجة الاحتياج</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
